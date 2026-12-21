@@ -1,11 +1,18 @@
 
-# Import functions from task_manager.task_utils package
-from task_manager.task_utils import (
-    add_task,
-    mark_task_as_complete,
-    view_pending_tasks,
-    calculate_progress,
-)
+try:
+    from .task_utils import (
+        add_task,
+        mark_task_as_complete,
+        view_pending_tasks,
+        calculate_progress,
+    )
+except ImportError:
+    from task_utils import (
+        add_task,
+        mark_task_as_complete,
+        view_pending_tasks,
+        calculate_progress,
+    )
 
 
 # Define the main function
@@ -30,7 +37,7 @@ def main():
             except ValueError:
                 print("Error: Please enter a valid number.")
             else:
-                mark_task_as_complete(index)
+                mark_task_as_complete(index - 1)
         elif choice == "3":
             view_pending_tasks()
         elif choice == "4":

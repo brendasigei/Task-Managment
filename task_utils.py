@@ -1,11 +1,17 @@
 from datetime import datetime
 
-# Import validation functions
-from .validation import (
-    validate_task_title,
-    validate_task_description,
-    validate_due_date,
-)
+try:
+    from .validation import (
+        validate_task_title,
+        validate_task_description,
+        validate_due_date,
+    )
+except ImportError:
+    from validation import (
+        validate_task_title,
+        validate_task_description,
+        validate_due_date,
+    )
 
 # Define tasks list
 tasks = []
@@ -52,7 +58,7 @@ def view_pending_tasks(tasks=tasks):
         print("No pending tasks.")
         return
     for i, task in pending:
-        print(f"{i}. {task['title']} - {task['description']} (Due: {task['due_date']})")
+        print(f"{i + 1}. {task['title']} - {task['description']} (Due: {task['due_date']})")
 
 
 # Implement calculate_progress function
